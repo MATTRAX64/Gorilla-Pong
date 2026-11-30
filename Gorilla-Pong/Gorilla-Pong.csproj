@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <GorillaTagDirectory Condition="'$(GorillaTagDirectory)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Gorilla Tag</GorillaTagDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Sounds/*.wav" LogicalName="GorillaPong.Sounds.%(Filename)%(Extension)" />
+    <Reference Include="UnityEngine.AudioModule" HintPath="$(GorillaTagDirectory)\Gorilla Tag_Data\Managed\UnityEngine.AudioModule.dll" Private="false" />
+    <Reference Include="Unity.InputSystem">
+      <HintPath>..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\Gorilla Tag\Gorilla Tag_Data\Managed\Unity.InputSystem.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine" HintPath="$(GorillaTagDirectory)\Gorilla Tag_Data\Managed\UnityEngine.dll" Private="false" />
+    <Reference Include="BepInEx" HintPath="$(GorillaTagDirectory)\BepInEx\core\BepInEx.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(GorillaTagDirectory)\Gorilla Tag_Data\Managed\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.IMGUIModule" HintPath="$(GorillaTagDirectory)\Gorilla Tag_Data\Managed\UnityEngine.IMGUIModule.dll" Private="false" />
+    <Reference Include="UnityEngine.TextCoreTextEngineModule">
+      <HintPath>..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\Gorilla Tag\Gorilla Tag_Data\Managed\UnityEngine.TextCoreTextEngineModule.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>..\..\..\..\..\Program Files (x86)\Steam\steamapps\common\Gorilla Tag\Gorilla Tag_Data\Managed\UnityEngine.TextRenderingModule.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <Target Name="InstallPlugin" AfterTargets="Build" Condition="'$(SkipPluginDeploy)' != 'true'">
+    <Copy SourceFiles="$(TargetPath)" DestinationFiles="$(GorillaTagDirectory)\BepInEx\plugins\Gorilla-Pong.dll" />
+  </Target>
+</Project>
